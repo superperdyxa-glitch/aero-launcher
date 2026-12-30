@@ -64,6 +64,7 @@ fun ProfileEditScreen(
     val original = remember(profileId) { viewModel.profile(profileId) }
     val context = LocalContext.current
     val newProfileName = stringResource(R.string.edit_new_profile)
+    val exportTitle = stringResource(R.string.edit_export)
     var draft by remember {
         mutableStateOf(
             original ?: Profile(
@@ -134,7 +135,7 @@ fun ProfileEditScreen(
                             putExtra(Intent.EXTRA_TEXT, viewModel.exportProfile(draft))
                         }
                         context.startActivity(
-                            Intent.createChooser(send, stringResource(R.string.edit_export))
+                            Intent.createChooser(send, exportTitle)
                         )
                     }) {
                         Icon(

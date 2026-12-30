@@ -51,6 +51,7 @@ fun ConsoleScreen(
     val profile = viewModel.profile(profileId)
     val running = viewModel.runningProfileId.value == profileId
     val listState = rememberLazyListState()
+    val shareTitle = stringResource(R.string.console_share)
 
     LaunchedEffect(viewModel.logs.size) {
         if (viewModel.logs.isNotEmpty()) {
@@ -77,7 +78,7 @@ fun ConsoleScreen(
                             putExtra(Intent.EXTRA_TEXT, viewModel.logsForShare())
                         }
                         context.startActivity(
-                            Intent.createChooser(send, stringResource(R.string.console_share))
+                            Intent.createChooser(send, shareTitle)
                         )
                     }) {
                         Icon(

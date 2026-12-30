@@ -13,10 +13,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Package
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
@@ -81,7 +81,7 @@ fun HomeScreen(
                         Icon(Icons.Default.Download, contentDescription = stringResource(R.string.nav_versions))
                     }
                     IconButton(onClick = onModpacks) {
-                        Icon(Icons.Default.Package, contentDescription = stringResource(R.string.nav_packs))
+                        Icon(Icons.Default.Apps, contentDescription = stringResource(R.string.nav_packs))
                     }
                     IconButton(onClick = onSettings) {
                         Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.nav_settings))

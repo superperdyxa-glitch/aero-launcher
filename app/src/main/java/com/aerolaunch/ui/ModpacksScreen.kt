@@ -54,11 +54,7 @@ fun ModpacksScreen(
 ) {
     val scope = rememberCoroutineScope()
     var query by remember { mutableStateOf("create aeronautics") }
-    var type by remember {
-        mutableStateOf(
-            "modpack" to stringResource(R.string.packs_type_pack)
-        )
-    }
+    var type by remember { mutableStateOf("modpack") }
     var results by remember { mutableStateOf<List<ModrinthApi.Hit>>(emptyList()) }
     var searching by remember { mutableStateOf(false) }
     var selected by remember { mutableStateOf<ModrinthApi.Hit?>(null) }
@@ -112,11 +108,13 @@ fun ModpacksScreen(
                         DropdownField(
                             label = stringResource(R.string.packs_type_label),
                             value = type,
-                            options = listOf(
-                                "modpack" to stringResource(R.string.packs_type_pack),
-                                "mod" to stringResource(R.string.packs_type_mod)
-                            ),
-                            labelOf = { it.second },
+                            options = listOf("modpack", "mod"),
+                            labelOf = {
+                                stringResource(
+                                    if (it == "modpack") R.string.packs_type_pack
+                                    else R.string.packs_type_mod
+                                )
+                            },
                             onSelect = { type = it }
                         )
                         Button(
@@ -125,7 +123,7 @@ fun ModpacksScreen(
                                     searching = true
                                     searchError = null
                                     results = runCatching {
-                                        viewModel.searchModrinth(query.trim(), type.first)
+                viewModel.searchModrinth(query.trim(), type)
                                     }.getOrElse {
                                         searchError = it.message
                                         emptyList()

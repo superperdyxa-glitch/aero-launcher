@@ -74,6 +74,8 @@ fun SettingsScreen(
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) viewModel.restoreAll(uri)
         }
+    val backupTitle = stringResource(R.string.settings_backup_chooser)
+    val diagTitle = stringResource(R.string.settings_diag_chooser)
 
     Scaffold(
         topBar = {
@@ -273,8 +275,9 @@ fun SettingsScreen(
                     context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
                 val memoryInfo = ActivityManager.MemoryInfo().also { activityManager.getMemoryInfo(it) }
                 val totalGb = memoryInfo.totalMem / 1073741824.0
-                val glEs = activityManager.deviceConfigurationInfo.glEsVersion
-                val glEsText = "${glEs shr 16}.${glEs and 0xFFFF}"
+                @Suppress("DEPRECATION")
+                val glEs = activityManager.deviceConfigurationInfo.glEsVersion.toInt()
+                val glEsText = "${glEs / 65536}.${glEs % 65536}"
                 val abis = Build.SUPPORTED_ABIS.joinToString(", ")
                 val arm64 = Build.SUPPORTED_ABIS.contains("arm64-v8a")
 
@@ -412,7 +415,7 @@ fun SettingsScreen(
                             putExtra(Intent.EXTRA_TEXT, viewModel.backupAll())
                         }
                         context.startActivity(
-                            Intent.createChooser(send, stringResource(R.string.settings_backup_chooser))
+                            Intent.createChooser(send, backupTitle)
                         )
                     }) { Text(stringResource(R.string.settings_backup_save)) }
 
@@ -435,7 +438,7 @@ fun SettingsScreen(
                             putExtra(Intent.EXTRA_TEXT, viewModel.diagnostics())
                         }
                         context.startActivity(
-                            Intent.createChooser(send, stringResource(R.string.settings_diag_chooser))
+                            Intent.createChooser(send, diagTitle)
                         )
                     },
                     modifier = Modifier.fillMaxWidth()

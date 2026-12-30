@@ -107,7 +107,7 @@ fun <T> DropdownField(
     label: String,
     value: T,
     options: List<T>,
-    labelOf: (T) -> String,
+    labelOf: @Composable (T) -> String,
     onSelect: (T) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
