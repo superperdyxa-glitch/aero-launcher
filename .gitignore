@@ -1,0 +1,19 @@
+# Сборка
+/build/
+/app/build/
+/.gradle/
+/local.properties
+/captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Android Studio / IntelliJ
+/.idea/
+*.iml
+.DS_Store
+
+# Локальные секреты — никогда не коммитить
+*.token
+.env

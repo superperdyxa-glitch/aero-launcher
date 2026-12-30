@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Стилизованный «винт» — знак лаунчера -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#6EE7A8"
+        android:pathData="M54,24 L63,49 L88,54 L63,59 L54,84 L45,59 L20,54 L45,49 Z" />
+
+    <path
+        android:fillColor="#8FD4FF"
+        android:pathData="M54,40 L59,54 L54,68 L49,54 Z" />
+
+    <path
+        android:fillColor="#0B1220"
+        android:pathData="M54,46 L57,54 L54,62 L51,54 Z" />
+</vector>
