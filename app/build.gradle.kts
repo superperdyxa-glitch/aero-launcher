@@ -7,6 +7,9 @@ android {
     namespace = "com.aerolaunch"
     compileSdk = 34
 
+    // Нативный мост (игровое окно): фиксируем NDK для воспроизводимой сборки.
+    ndkVersion = "26.1.10909125"
+
     defaultConfig {
         applicationId = "com.aerolaunch"
         minSdk = 26
