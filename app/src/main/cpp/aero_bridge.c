@@ -27,6 +27,11 @@
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
+/* В некоторых версиях jni.h из NDK этот макрос отсутствует. */
+#ifndef JNI_VERSION_1_8
+#define JNI_VERSION_1_8 0x00010008
+#endif
+
 typedef jint (*JNI_CreateJavaVM_Fn)(JavaVM **pvm, void **penv, void *args);
 
 static JavaVM *g_vm = NULL;
